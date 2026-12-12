@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body style="background: transparent; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh;">
+  <div class="cf-turnstile"
+       data-sitekey="0x4AAAAAAGr_VTQ-QrkoKMZX"
+       data-callback="onTurnstileSuccess"
+       data-theme="light"></div>
+  <script>
+    function onTurnstileSuccess(token) {
+      if (window.AndroidBridge) {
+        window.AndroidBridge.onToken(token);
+      }
+    }
+  </script>
+</body>
+</html>
